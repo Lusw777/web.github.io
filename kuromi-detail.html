@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酷洛米 - 三丽鸥梦幻世界</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e6ccff 0%, #cc99ff 100%);
+            color: #5e2d79;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #a64dff;
+            text-shadow: 3px 3px 0px #fff, 5px 5px 0px rgba(158, 52, 235, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            color: #8a4fbe;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(158, 52, 235, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(158, 52, 235, 0.3);
+        }
+        
+        .character-detail {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(158, 52, 235, 0.2);
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            animation: slideIn 1s ease-out;
+        }
+        
+        .character-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .main-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(158, 52, 235, 0.2);
+        }
+        
+        .main-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .thumbnail-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .thumbnail {
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .thumbnail:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(158, 52, 235, 0.3);
+        }
+        
+        .character-info h2 {
+            color: #a64dff;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #e6ccff;
+            padding-bottom: 10px;
+        }
+        
+        .character-info .birthdate {
+            color: #8a4fbe;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .character-info p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .character-facts {
+            background: rgba(220, 180, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .character-facts h3 {
+            color: #a64dff;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .character-facts ul {
+            list-style-type: none;
+        }
+        
+        .character-facts li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .character-facts li:before {
+            content: "★";
+            color: #a64dff;
+            position: absolute;
+            left: 0;
+        }
+        
+        .gallery-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .gallery-section h3 {
+            color: #a64dff;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(158, 52, 235, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-image:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(158, 52, 235, 0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #8a4fbe;
+            font-size: 1rem;
+            margin-top: 50px;
+        }
+        
+        .heart {
+            color: #ff66b2;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.3); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+                margin-top: 20px;
+            }
+            
+            .character-detail {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+            
+            .character-info h2 {
+                font-size: 2rem;
+            }
+            
+            .back-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .image-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .gallery-image img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="window.location.href='三丽鸥梦幻世界.html'">← 返回主页</button>
+    
+    <div class="container">
+        <header>
+            <h1>酷洛米 详情</h1>
+        </header>
+        
+        <div class="character-detail">
+            <div class="character-gallery">
+                <div class="main-image">
+                    <img src="Kuromi.jpg" alt="酷洛米" id="mainImage">
+                </div>
+                <div class="thumbnail-images">
+                    <div class="thumbnail">
+                        <img src="k4.jpg" alt="酷洛米" onclick="changeMainImage(this.src)">
+                    </div>
+                    <div class="thumbnail">
+                        <img src="k1.jpg" alt="酷洛米" onclick="changeMainImage(this.src)">
+                    </div>
+                    <div class="thumbnail">
+                        <img src="k2.jpg" alt="酷洛米" onclick="changeMainImage(this.src)">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="character-info">
+                <h2>酷洛米</h2>
+                <p class="birthdate">出生日期: 10月31日</p>
+                
+                <p>酷洛米是三丽鸥公司于2005年推出的卡通角色，作为美乐蒂的"竞争对手"登场。她是一只戴着黑色骷髅头帽子的兔子，看起来有点叛逆和神秘，但实际上内心非常温柔。</p>
+                
+                <p>酷洛米的设计充满了反差萌，黑色为主的色调搭配粉色的蝴蝶结，展现出既酷又可爱的独特气质。她经常摆出调皮或略带邪恶的表情，但实际上非常重视友谊和正义。</p>
+                
+                <p>在故事设定中，酷洛米曾经试图加入"坏蛋俱乐部"，但因为心地太善良而被拒绝。她喜欢写日记，记录自己的各种计划和冒险，也喜欢收集可爱的东西。</p>
+                
+                <div class="character-facts">
+                    <h3>酷洛米小知识</h3>
+                    <ul>
+                        <li>她的全名是Kuromi</li>
+                        <li>她的生日是万圣节当天（10月31日）</li>
+                        <li>她的口头禅是"酷洛米要做坏事啦！"</li>
+                        <li>她最喜欢的食物是大蒜和辣味食品</li>
+                        <li>她和妹妹Kuromiette关系很好</li>
+                    </ul>
+                </div>
+                
+                <p>尽管外表看起来有点坏坏的，但酷洛米深受粉丝喜爱，尤其是那些喜欢独特、有点叛逆风格的年轻人。她的形象经常出现在时尚单品和潮流商品上，成为三丽鸥旗下的人气角色之一。</p>
+            </div>
+        </div>
+        
+        <div class="gallery-section">
+            <h3>酷洛米 画廊</h3>
+            <div class="image-grid">
+                <div class="gallery-image">
+                    <img src="k1.jpg" alt="酷洛米图片">
+                </div>
+                <div class="gallery-image">
+                    <img src="k2.jpg" alt="酷洛米图片">
+                </div>
+                <div class="gallery-image">
+                    <img src="k3.jpg" alt="酷洛米图片">
+                </div>
+                <div class="gallery-image">
+                    <img src="k4.jpg" alt="酷洛米图片">
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p> <span class="heart">❤</span> 网站开发作业 | 2025</p>
+        </div>
+    </div>
+
+    <script>
+        // 切换主图
+        function changeMainImage(src) {
+            const mainImage = document.getElementById('mainImage');
+            mainImage.style.opacity = '0';
+            
+            setTimeout(() => {
+                mainImage.src = src;
+                mainImage.style.opacity = '1';
+            }, 300);
+        }
+        
+        // 图片加载错误处理
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+            img.onerror = function() {
+                this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZlNmYyIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZjY2YjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7lm77moaPljLvlp5TlrZDlpLQ8L3RleHQ+PC9zdmc+';
+                this.alt = '图片加载失败: ' + this.alt;
+            };
+        });
+    </script>
+</body>
+</html>
